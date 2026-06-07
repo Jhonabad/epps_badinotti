@@ -1,15 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-    --bg-color: #0f172a; /* Dark Blue Slate */
-    --surface-glass: rgba(255, 255, 255, 0.05);
-    --surface-border: rgba(255, 255, 255, 0.1);
-    --primary: #3b82f6; /* Vivid Blue */
-    --primary-hover: #2563eb;
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
+    --bg-color: #09090b; /* Zinc 950 */
+    --surface: #18181b; /* Zinc 900 */
+    --surface-border: #27272a; /* Zinc 800 */
+    --surface-hover: #27272a;
+    --primary: #2563eb; /* Blue 600 */
+    --primary-hover: #1d4ed8; /* Blue 700 */
+    --text-main: #fafafa; /* Zinc 50 */
+    --text-muted: #a1a1aa; /* Zinc 400 */
     --danger: #ef4444;
     --success: #10b981;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
 
 * {
@@ -21,13 +24,10 @@
 
 body {
     background: var(--bg-color);
-    background-image: 
-        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
-        radial-gradient(at 80% 100%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
-    background-attachment: fixed;
     color: var(--text-main);
     display: flex;
     min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
 }
 
 /* Base Layout para pantallas con Sidebar */
@@ -45,16 +45,13 @@ body {
 
 h1, h2, h3 {
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
 }
 
 .page-title {
-    font-size: 2rem;
+    font-size: 1.875rem;
     margin-bottom: 8px;
-    background: linear-gradient(to right, #fff, #94a3b8);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text-main);
 }
 
 .page-subtitle {
@@ -65,7 +62,7 @@ h1, h2, h3 {
 
 /* Animaciones */
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
+    from { opacity: 0; transform: translateY(5px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
@@ -84,33 +81,34 @@ h1, h2, h3 {
 }
 
 .glass-card {
-    background: var(--surface-glass);
+    background: var(--surface);
     border: 1px solid var(--surface-border);
-    border-radius: 16px;
+    border-radius: 12px;
     padding: 24px;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: all 0.2s ease;
     text-decoration: none;
     display: block;
     color: var(--text-main);
+    box-shadow: var(--shadow-sm);
 }
 
 .glass-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: #3f3f46; /* Zinc 700 */
+    background: #1c1c1f;
 }
 
 .glass-card h3 {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     margin-bottom: 8px;
-    color: var(--primary);
+    color: var(--text-main);
 }
 
 .glass-card p {
     color: var(--text-muted);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
 }
 
 @media (max-width: 768px) {
